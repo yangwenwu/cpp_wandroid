@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.21)
+project(WanAndroid VERSION 0.1.0 LANGUAGES CXX)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Widgets Network)
+qt_add_executable(WanAndroid WIN32 main.cpp)
+target_compile_features(WanAndroid PRIVATE cxx_std_17)
+target_link_libraries(WanAndroid PRIVATE Qt6::Widgets Qt6::Network)
+if(MSVC)
+    target_compile_options(WanAndroid PRIVATE /utf-8)
+endif()
+
